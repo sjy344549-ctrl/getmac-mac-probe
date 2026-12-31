@@ -116,12 +116,12 @@ echo "=== [8/9] Installing/preparing Metal bundle build dependencies ==="
 if [ ! -x /opt/homebrew/bin/python3 ]; then brew install python; fi
 if ! command -v meson >/dev/null 2>&1; then brew install meson; fi
 if ! command -v ninja >/dev/null 2>&1; then brew install ninja; fi
-if ! command -v bison >/dev/null 2>&1; then brew install bison; fi
+if [ ! -x /opt/homebrew/opt/bison/bin/bison ]; then brew install bison; fi
 if [ ! -x /opt/homebrew/opt/llvm@22/bin/llvm-objcopy ] && [ ! -x /opt/homebrew/opt/llvm/bin/llvm-objcopy ]; then brew install llvm@22 || brew install llvm; fi
 if [ ! -x "$HOME/.cargo/bin/rustup" ] && ! command -v rustup >/dev/null 2>&1; then
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain nightly --component rust-src
 fi
-export PATH="/opt/homebrew/opt/llvm@22/bin:/opt/homebrew/opt/llvm/bin:/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+export PATH="/opt/homebrew/opt/bison/bin:/opt/homebrew/opt/llvm@22/bin:/opt/homebrew/opt/llvm/bin:/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
 if command -v rustup >/dev/null 2>&1; then
   rustup toolchain install nightly --profile minimal --component rust-src
   rustup component add rust-src --toolchain nightly || true
