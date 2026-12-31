@@ -1,0 +1,34 @@
+name: mac-side-build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: getmac-golden-gate-rc
+    timeout-minutes: 75
+    steps:
+      - name: Checkout Snapdragon-Hackintosh
+        uses: actions/checkout@v4
+      - name: Build Mac-side components and Metal bundle
+        run: bash .github/scripts/mac-build.sh
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      - name: Upload Mac build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-side-artifacts
+          path: |
+            build/mac-build-status.txt
+            build/stage4-absentd
+            build/stage5-bt
+            build/stage1-kc/native-display/x1e-dp0d
+            build/macos/x1e-battery-set
+            build/stage5-audio
+            build/stage5-video
+            build/stage5-camera
+            build/stage4-native-metal
+          if-no-files-found: warn
+          retention-days: 7
