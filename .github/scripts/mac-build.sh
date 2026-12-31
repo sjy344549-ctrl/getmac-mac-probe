@@ -9,6 +9,7 @@ export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
 STATUS=0
 mark() { local rc="${2:-1}"; echo "=== RESULT [$1] exit=$rc ==="; if [ "$rc" -ne 0 ]; then STATUS=1; fi; }
 mkdir -p build
+if [ ! -d tools/stage1-kc ]; then echo "FATAL: Snapdragon-Hackintosh source tree is missing under $ROOT"; exit 2; fi
 
 echo "=== ENVIRONMENT ==="
 sw_vers
