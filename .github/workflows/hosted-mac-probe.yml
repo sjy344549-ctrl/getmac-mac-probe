@@ -1,0 +1,30 @@
+name: hosted-mac-probe
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/hosted-mac-probe.yml'
+
+jobs:
+  probe:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - name: Probe GitHub-hosted arm64 macOS runner
+        run: |
+          set -euxo pipefail
+          sw_vers
+          uname -a
+          uname -m
+          sysctl -n hw.model || true
+          sysctl -n machdep.cpu.brand_string || true
+          sysctl -n hw.memsize || true
+          sysctl -n hw.ncpu || true
+          sysctl -n kern.hv_vmm_present || true
+          sysctl -n kern.hv_support || true
+          df -h /
+          system_profiler SPHardwareDataType 2>/dev/null | head -30 || true
+          ls -ld /Applications/Xcode*.app 2>/dev/null || true
+          command -v brew || true
+          command -v tart || true
