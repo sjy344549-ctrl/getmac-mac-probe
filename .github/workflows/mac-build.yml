@@ -8,9 +8,15 @@ jobs:
     runs-on: getmac-golden-gate-rc
     timeout-minutes: 75
     steps:
-      - name: Checkout Snapdragon-Hackintosh
+      - name: Checkout build harness
         uses: actions/checkout@v4
+      - name: Clone Snapdragon-Hackintosh upstream
+        run: |
+          git clone --depth 1 https://github.com/sqlsec/Snapdragon-Hackintosh.git src
+          mkdir -p src/.github/scripts
+          cp .github/scripts/mac-build.sh src/.github/scripts/mac-build.sh
       - name: Build Mac-side components and Metal bundle
+        working-directory: src
         run: bash .github/scripts/mac-build.sh
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
@@ -21,14 +27,14 @@ jobs:
         with:
           name: mac-side-artifacts
           path: |
-            build/mac-build-status.txt
-            build/stage4-absentd
-            build/stage5-bt
-            build/stage1-kc/native-display/x1e-dp0d
-            build/macos/x1e-battery-set
-            build/stage5-audio
-            build/stage5-video
-            build/stage5-camera
-            build/stage4-native-metal
+            src/build/mac-build-status.txt
+            src/build/stage4-absentd
+            src/build/stage5-bt
+            src/build/stage1-kc/native-display/x1e-dp0d
+            src/build/macos/x1e-battery-set
+            src/build/stage5-audio
+            src/build/stage5-video
+            src/build/stage5-camera
+            src/build/stage4-native-metal
           if-no-files-found: warn
           retention-days: 7
