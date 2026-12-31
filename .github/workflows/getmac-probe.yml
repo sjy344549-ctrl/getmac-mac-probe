@@ -1,0 +1,38 @@
+name: getmac-macos27-probe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: getmac-golden-gate-rc
+    timeout-minutes: 40
+    steps:
+      - name: System and toolchain probe
+        run: |
+          set -euxo pipefail
+          echo "=== system ==="
+          sw_vers
+          uname -a
+          sysctl -n hw.model || true
+          sysctl -n machdep.cpu.brand_string || true
+          sysctl -n hw.memsize || true
+          sysctl -n hw.ncpu || true
+          sysctl -n kern.hv_vmm_present || true
+          sysctl -n kern.hv_support || true
+          id
+          df -h /
+          echo "=== hardware ==="
+          system_profiler SPHardwareDataType SPDisplaysDataType 2>/dev/null || true
+          echo "=== xcode ==="
+          xcodebuild -version || true
+          xcrun --show-sdk-version || true
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          echo "=== tools ==="
+          for t in tart qemu-system-aarch64 ipsw brew git python3 docker; do command -v "$t" || true; done
+      - name: Hold runner for remote access
+        run: |
+          echo "Runner is up. Remote access window is open."
+          sleep 1500
