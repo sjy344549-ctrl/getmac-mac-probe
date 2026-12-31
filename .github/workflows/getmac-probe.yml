@@ -1,8 +1,6 @@
 name: getmac-macos27-probe
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -34,5 +32,5 @@ jobs:
           for t in tart qemu-system-aarch64 ipsw brew git python3 docker; do command -v "$t" || true; done
       - name: Hold runner for remote access
         run: |
-          echo "Runner is up. Remote access window is open."
-          sleep 1500
+          echo "Runner is up. Remote access window is open for 10 minutes."
+          sleep 600
